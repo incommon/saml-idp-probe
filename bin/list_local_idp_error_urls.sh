@@ -168,7 +168,7 @@ for source_filename in $COMMAND_PATHS_FILENAME $COMPATIBLE_MKTEMP_FILENAME $MD_T
 	source "$source_file" >&2
 	exit_status=$?
 	if [ $exit_status -ne 0 ]; then
-		echo "ERROR: ${script_name} failed to source script $source_file" >&2
+		echo "ERROR: $script_name failed to source script $source_file" >&2
 		exit $exit_status
 	fi
 done
@@ -205,8 +205,8 @@ print_idp_summary () {
 
 	heading="Number of IdPs with a good errorURL"
 	value=0
-	if [ -f "$ERROR_URL_LOG_FILE" ]; then
-		value=$( /bin/cat $ERROR_URL_LOG_FILE \
+	if [ -f "$IDP_ERROR_URL_LOG_FILE" ]; then
+		value=$( /bin/cat $IDP_ERROR_URL_LOG_FILE \
 			| $_GREP " $registrarID\$" \
 			| $_GREP "^0 redirects:.;response:200" \
 			| /usr/bin/wc -l
@@ -218,8 +218,8 @@ print_idp_summary () {
 
 	heading="Number of IdPs with a bad errorURL"
 	value=0
-	if [ -f "$ERROR_URL_LOG_FILE" ]; then
-		value=$( /bin/cat $ERROR_URL_LOG_FILE \
+	if [ -f "$IDP_ERROR_URL_LOG_FILE" ]; then
+		value=$( /bin/cat $IDP_ERROR_URL_LOG_FILE \
 			| $_GREP " $registrarID\$" \
 			| $_GREP -v "^0 redirects:.;response:200" \
 			| /usr/bin/wc -l
@@ -270,7 +270,7 @@ print_idp_list () {
 	printf "[\n"
 	
 	# print list of IdPs with an errorURL in metadata
-	entityIDs=$( /bin/cat "$ERROR_URL_LOG_FILE" \
+	entityIDs=$( /bin/cat "$IDP_ERROR_URL_LOG_FILE" \
 		| $_GREP " $registrarID\$" \
 		| $_CUT -f4 -d" "
 	)
@@ -284,12 +284,12 @@ print_idp_list () {
 			fi
 		
 			# get the names for this IdP
-			names=$( /bin/cat "$ENTITY_NAMES_FILE" | $_GREP -m 1 "^$entityID\t" )
+			names=$( /bin/cat "$IDP_NAMES_FILE" | $_GREP -m 1 "^$entityID\t" )
 			displayName=$( echo "$names" | $_CUT -f2 )
 			orgName=$( echo "$names" | $_CUT -f3 )
 			
 			# get the errorURL for this IdP
-			log=$( /bin/cat "$ERROR_URL_LOG_FILE" | $_GREP -F -m 1 " $entityID " )
+			log=$( /bin/cat "$IDP_ERROR_URL_LOG_FILE" | $_GREP -F -m 1 " $entityID " )
 			errorURL=$( echo "$log" | $_CUT -f3 -d" " )
 		
 			# get the codes for this IdP
@@ -315,7 +315,7 @@ print_idp_list () {
 			fi
 		
 			# get the names for this IdP
-			names=$( /bin/cat "$ENTITY_NAMES_FILE" | $_GREP -m 1 "^$entityID\t" )
+			names=$( /bin/cat "$IDP_NAMES_FILE" | $_GREP -m 1 "^$entityID\t" )
 			displayName=$( echo "$names" | $_CUT -f2 )
 			orgName=$( echo "$names" | $_CUT -f3 )
 		
@@ -337,7 +337,7 @@ print_idp_list () {
 #######################################################################
 
 # output files
-idp_summary_file="$out_dir/local-idp-error_url-summary.json"
+idp_summary_file="$out_dir/local-idp-error-url-summary.json"
 idp_list_file="$out_dir/local-idp-error-url-list.json"
 
 # clean up
