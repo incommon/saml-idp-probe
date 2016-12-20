@@ -25,6 +25,29 @@ A target directory will be created if one doesn't already exist. The following f
 ```Shell
 $ ls -1 $BIN_DIR
 cget.sh
+
+$ ls -1 $LIB_DIR 
+command_paths.sh
+compatible_date.sh
+compatible_mktemp.sh
+config_tools.sh
+extract_entity.xsl
+http_tools.sh
+md_tools.sh
+saml_tools.sh
+```
+
+Next download the SAML IdP Probe project source, change directory to the source directory, and install the source on top of the previous installation:
+
+```Shell
+$ ./install.sh $BIN_DIR $LIB_DIR
+```
+
+Altogether the following files will be installed:
+
+```Shell
+$ ls -1 $BIN_DIR
+cget.sh
 check_idp_error_urls.sh
 list_local_idp_error_urls.sh
 probe_saml_idp.sh
@@ -41,33 +64,6 @@ extract_entity.xsl
 http_tools.sh
 md_tools.sh
 saml_tools.sh
-```
-
-Next download the SAML IdP Probe project source, change directory to the source directory, and install the source on top of the previous installation:
-
-```Shell
-$ ./install.sh $BIN_DIR $LIB_DIR
-```
-
-The following files will be installed:
-
-```Shell
-$ ls -1 $BIN_DIR
-cget.sh
-check_idp_error_urls.sh
-list_local_idp_error_urls.sh
-
-
-$ ls -1 $LIB_DIR 
-command_paths.sh
-compatible_date.sh
-compatible_mktemp.sh
-extract_IdP_entityIDs.xsl
-extract_IdP_names.xsl
-extract_InCommon_IdP_entityIDs.xsl
-extract_entity.xsl
-http_tools.sh
-md_tools.sh
 ```
 
 ## Overview
