@@ -95,6 +95,7 @@ done <<SCRIPTS
 $script_bin/bin/check_idp_error_urls.sh
 $script_bin/bin/list_local_idp_error_urls.sh
 $script_bin/bin/probe_saml_idp.sh
+$script_bin/bin/probe_saml_idps.sh
 SCRIPTS
 
 # initialize lib dir
