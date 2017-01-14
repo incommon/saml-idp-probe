@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #######################################################################
-# Copyright 2015--2016 Internet2
+# Copyright 2015--2017 Internet2
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -226,11 +226,6 @@ HELP_MSG
 script_bin=${0%/*}  # equivalent to dirname $0
 script_name=${0##*/}  # equivalent to basename $0
 
-# library filenames (always list command_paths first)
-LIB_FILENAMES="command_paths.sh
-compatible_mktemp.sh
-md_tools.sh"
-
 # determine the source lib directory
 if [ -z "$LIB_DIR" ]; then
 	echo "ERROR: $script_name requires env var LIB_DIR" >&2
@@ -240,6 +235,12 @@ if [ ! -d "$LIB_DIR" ]; then
 	echo "ERROR: $script_name: LIB_DIR does not exist: $LIB_DIR" >&2
 	exit 2
 fi
+
+# library filenames (always list command_paths first)
+LIB_FILENAMES="command_paths.sh
+compatible_mktemp.sh
+http_tools.sh
+md_tools.sh"
 
 # source lib files
 for lib_filename in $LIB_FILENAMES; do
