@@ -110,7 +110,6 @@ while read source_file; do
 	fi
 done <<SOURCES
 $script_bin/lib/extract_IdP_entityIDs.xsl
-$script_bin/lib/extract_IdP_names.xsl
 $script_bin/lib/extract_InCommon_IdP_entityIDs.xsl
 SOURCES
 
