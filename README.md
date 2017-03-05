@@ -31,6 +31,9 @@ command_paths.sh
 compatible_date.sh
 compatible_mktemp.sh
 config_tools.sh
+entity_endpoints_txt.xsl
+entity_identifiers_txt.xsl
+entity_idp_names_txt.xsl
 extract_entity.xsl
 http_tools.sh
 md_tools.sh
@@ -50,15 +53,19 @@ $ ls -1 $BIN_DIR
 cget.sh
 check_idp_error_urls.sh
 list_local_idp_error_urls.sh
+list_local_saml_idp_endpoints.sh
 probe_saml_idp.sh
+probe_saml_idps.sh
 
 $ ls -1 $LIB_DIR 
 command_paths.sh
 compatible_date.sh
 compatible_mktemp.sh
 config_tools.sh
+entity_endpoints_txt.xsl
+entity_identifiers_txt.xsl
+entity_idp_names_txt.xsl
 extract_IdP_entityIDs.xsl
-extract_IdP_names.xsl
 extract_InCommon_IdP_entityIDs.xsl
 extract_entity.xsl
 http_tools.sh
