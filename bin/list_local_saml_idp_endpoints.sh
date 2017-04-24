@@ -179,9 +179,8 @@ if [ ! -d "$LIB_DIR" ]; then
 fi
 $verbose_mode && printf "$script_name using source lib directory: %s\n" "$LIB_DIR"
 
-# library filenames (always list command_paths first)
-LIB_FILENAMES="command_paths.sh
-compatible_mktemp.sh"
+# library filenames
+LIB_FILENAMES="core_lib.sh"
 
 # source lib files
 for lib_filename in $LIB_FILENAMES; do

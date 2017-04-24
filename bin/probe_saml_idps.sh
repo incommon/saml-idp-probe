@@ -377,9 +377,8 @@ if [ ! -d "$LIB_DIR" ]; then
 	exit 2
 fi
 
-# library filenames (always list command_paths first)
-LIB_FILENAMES="command_paths.sh
-compatible_mktemp.sh
+# library filenames
+LIB_FILENAMES="core_lib.sh
 http_tools.sh
 md_tools.sh
 saml_tools.sh
